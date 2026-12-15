@@ -69,6 +69,53 @@
       background: #d0d0d0;
       transform: translateY(-1px);
     }
+    .answer.correct {
+  border-color: #22c55e !important;
+  background: #f0fdf4 !important;
+}
+.answer.correct > div:first-child {
+  border-color: #22c55e !important;
+  background: #22c55e !important;
+  color: white !important;
+}
+
+.answer.incorrect {
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+}
+.answer.incorrect > div:first-child {
+  border-color: #ef4444 !important;
+  background: #ef4444 !important;
+  color: white !important;
+}
+
+.answer.disabled {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.feedback {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  display: none;
+}
+
+.feedback.correct {
+  display: block;
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.feedback.incorrect {
+  display: block;
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
 
     @media (max-width: 900px) {
       .layout {
@@ -154,24 +201,27 @@
       </p>
 
       <!-- Answers -->
-      <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 50px;">
-        
-        <div class="answer" data-answer="A" style="display: flex; align-items: center; gap: 16px; border: 1.5px solid #ddd; border-radius: 8px; padding: 18px 20px;">
-          <div style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #555; flex-shrink: 0;">A</div>
-          <div style="font-size: 15px;">Fungi protect trees from all diseases.</div>
-        </div>
+<div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;">
+  
+  <div class="answer" data-answer="A" style="display: flex; align-items: center; gap: 16px; border: 1.5px solid #ddd; border-radius: 8px; padding: 18px 20px;">
+    <div style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #555; flex-shrink: 0;">A</div>
+    <div style="font-size: 15px;">Fungi protect trees from all diseases.</div>
+  </div>
 
-        <div class="answer" data-answer="B" style="display: flex; align-items: center; gap: 16px; border: 1.5px solid #ddd; border-radius: 8px; padding: 18px 20px;">
-          <div style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #555; flex-shrink: 0;">B</div>
-          <div style="font-size: 15px;">Trees provide sugars while fungi gather water and minerals.</div>
-        </div>
+  <div class="answer" data-answer="B" data-correct="true" style="display: flex; align-items: center; gap: 16px; border: 1.5px solid #ddd; border-radius: 8px; padding: 18px 20px;">
+    <div style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #555; flex-shrink: 0;">B</div>
+    <div style="font-size: 15px;">Trees provide sugars while fungi gather water and minerals.</div>
+  </div>
 
-        <div class="answer" data-answer="C" style="display: flex; align-items: center; gap: 16px; border: 1.5px solid #ddd; border-radius: 8px; padding: 18px 20px;">
-          <div style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #555; flex-shrink: 0;">C</div>
-          <div style="font-size: 15px;">Fungi teach young trees how to photosynthesize.</div>
-        </div>
+  <div class="answer" data-answer="C" style="display: flex; align-items: center; gap: 16px; border: 1.5px solid #ddd; border-radius: 8px; padding: 18px 20px;">
+    <div style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #555; flex-shrink: 0;">C</div>
+    <div style="font-size: 15px;">Fungi teach young trees how to photosynthesize.</div>
+  </div>
 
-      </div>
+</div>
+
+<!-- Feedback message -->
+<div id="feedback" class="feedback"></div>
 
       <!-- Continue button -->
       <div style="display: flex; justify-content: flex-end;">
@@ -196,32 +246,38 @@
     </div>
   </footer>
 
-  <script>
-    const answers = document.querySelectorAll('.answer');
+ <script>
+  const answers = document.querySelectorAll('.answer');
+  const feedback = document.getElementById('feedback');
+  let answered = false;
 
-    answers.forEach(answer => {
-      answer.addEventListener('click', () => {
-        // Remove selected from all
-        answers.forEach(a => {
-          a.classList.remove('selected');
-          a.style.borderColor = '#ddd';
-          a.style.background = '#fff';
-          a.querySelector('div').style.borderColor = '#ccc';
-          a.querySelector('div').style.background = 'transparent';
-          a.querySelector('div').style.color = '#555';
-        });
+  answers.forEach(answer => {
+    answer.addEventListener('click', () => {
+      if (answered) return;
+      answered = true;
 
-        // Select clicked
-        answer.classList.add('selected');
-        answer.style.borderColor = '#111';
-        answer.style.background = '#fafafa';
-        const circle = answer.querySelector('div');
-        circle.style.borderColor = '#111';
-        circle.style.background = '#111';
-        circle.style.color = '#fff';
-      });
+      const isCorrect = answer.hasAttribute('data-correct');
+
+      if (isCorrect) {
+        answer.classList.add('correct');
+        feedback.textContent = "Correct! Trees and fungi exchange sugars for water and minerals — a true partnership.";
+        feedback.classList.add('correct');
+      } else {
+        answer.classList.add('incorrect');
+        
+        // Also highlight the correct answer
+        const correctAnswer = document.querySelector('[data-correct]');
+        correctAnswer.classList.add('correct');
+
+        feedback.textContent = "Not quite. The key is the exchange: trees give sugars, fungi give water and minerals.";
+        feedback.classList.add('incorrect');
+      }
+
+      // Lock all answers
+      answers.forEach(a => a.classList.add('disabled'));
     });
-  </script>
+  });
+</script>
 
 </body>
 </html>
