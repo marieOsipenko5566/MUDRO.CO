@@ -132,14 +132,23 @@
     </p>
 
     
-    <div style="position: relative; max-width: 560px; margin: 0 auto 40px;">
-      <div style="display: flex; align-items: center; border: 1px solid #ddd; border-radius: 50px; padding: 14px 20px; background: white;">
-        <span style="color: #999; margin-right: 12px; font-size: 18px;">🔍</span>
-        <input type="text" value="Type your question here..." 
-               style="flex: 1; border: none; outline: none; font-size: 16px; font-family: 'Inter', sans-serif; background: transparent;">
-        <button class="clear-btn" style="background: none; border: none; font-size: 18px; color: #999; cursor: pointer; padding: 0 4px;">×</button>
-      </div>
-    </div>
+    <!-- Search bar -->
+<div style="position: relative; max-width: 560px; margin: 0 auto 40px;">
+  <div style="display: flex; align-items: center; border: 1px solid #ddd; border-radius: 50px; padding: 14px 20px; background: white;">
+    <span style="color: #999; margin-right: 12px; font-size: 18px;">🔍</span>
+    
+    <input id="searchInput" 
+           type="text" 
+           placeholder="Type your question here..." 
+           style="flex: 1; border: none; outline: none; font-size: 16px; font-family: 'Inter', sans-serif; background: transparent;">
+    
+    <button class="clear-btn" 
+            onclick="document.getElementById('searchInput').value = ''" 
+            style="background: none; border: none; font-size: 18px; color: #999; cursor: pointer; padding: 0 4px;">
+      ×
+    </button>
+  </div>
+</div>
 
     
     <div style="border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 28px 0; margin-bottom: 50px;">
