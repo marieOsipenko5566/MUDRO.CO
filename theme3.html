@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mudro. – Checkpoint</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1a1a1a;
+      background: #fff;
+      line-height: 1.5;
+    }
+
+    .nav-link { transition: color 0.2s ease; }
+    .nav-link:hover { color: #000; }
+
+    .btn-outline {
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover {
+      background: #f5f5f5;
+      border-color: #bbb;
+    }
+
+    .btn-dark {
+      transition: all 0.2s ease;
+    }
+    .btn-dark:hover {
+      background: #333;
+      transform: translateY(-1px);
+    }
+
+    .side-link {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .side-link:hover {
+      background: #eee;
+    }
+    .side-link.active {
+      background: #e5e5e5;
+      font-weight: 500;
+    }
+
+    .answer {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .answer:hover {
+      background: #f7f7f7;
+      border-color: #bbb;
+    }
+    .answer.selected {
+      border-color: #111;
+      background: #fafafa;
+    }
+
+    .btn-continue {
+      transition: all 0.2s ease;
+    }
+    .btn-continue:hover {
+      background: #d0d0d0;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr !important;
+      }
+      .sidebar {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header style="display: flex; justify-content: space-between; align-items: center; padding: 18px 40px; max-width: 1400px; margin: 0 auto;">
+    <div style="font-size: 22px; font-weight: 600; letter-spacing: -0.5px;font-family: 'AllRoundGothic-DemiOblique';">mudro.</div>
+    
+    <nav style="display: flex; gap: 28px; align-items: center;">
+      <a href="#" class="nav-link" style="text-decoration: none; color: #333; font-size: 15px; font-weight: 500;">Explore</a>
+      <a href="#" class="nav-link" style="text-decoration: none; color: #333; font-size: 15px; font-weight: 500;">My Curiosity</a>
+      <a href="#" class="btn-outline" style="text-decoration: none; color: #333; font-size: 15px; font-weight: 500; border: 1px solid #ddd; padding: 8px 18px; border-radius: 50px;">Surprise Me</a>
+    </nav>
+    
+    <a href="#" class="btn-dark" style="background: #111; color: white; text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+      <img src="Vector.svg" alt="login" width="18" height="18"> Log in
+    </a>
+  </header>
+
+  <div style="border-top: 1px solid #eee;"></div>
+
+  <!-- LAYOUT -->
+  <div class="layout" style="display: grid; grid-template-columns: 220px 1fr 180px; max-width: 1400px; margin: 0 auto; min-height: calc(100vh - 80px);">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" style="background: #f5f5f5; padding: 40px 20px; border-right: 1px solid #eee;">
+      <p style="font-size: 11px; letter-spacing: 1px; color: #888; text-transform: uppercase; margin-bottom: 20px; font-weight: 500;">
+        IN THIS JOURNEY
+      </p>
+      
+      <div class="side-link" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 6px; margin-bottom: 4px; font-size: 14px; color: #555;">
+        <span style="width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #888;">1</span>
+        Lecture
+      </div>
+      
+      <div class="side-link active" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 6px; margin-bottom: 4px; font-size: 14px;">
+        <span style="width: 20px; height: 20px; border-radius: 50%; background: #111; color: white; display: flex; align-items: center; justify-content: center; font-size: 11px;">2</span>
+        Checkpoint
+      </div>
+      
+      <div class="side-link" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 6px; margin-bottom: 4px; font-size: 14px; color: #555;">
+        <span style="width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #888;">3</span>
+        Knowledge map
+      </div>
+      
+      <div class="side-link" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 6px; margin-bottom: 4px; font-size: 14px; color: #555;">
+        <span style="width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #888;">4</span>
+        Rabbit Hole
+      </div>
+      
+      <div class="side-link" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 6px; font-size: 14px; color: #555;">
+        <span style="width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #888;">5</span>
+        Sources
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main style="padding: 50px 60px 80px; max-width: 680px;">
+      
+      <p style="font-size: 12px; letter-spacing: 1px; color: #888; text-transform: uppercase; margin-bottom: 16px; font-weight: 500;">
+        CHECKPOINT 1 OF 3
+      </p>
+      
+      <h1 style="font-size: 32px; font-weight: 500; margin-bottom: 12px; font-family: 'DM Serif Display', serif; line-height: 1.25;">
+        What makes the relationship between fungi and trees a partnership?
+      </h1>
+      
+      <p style="font-size: 15px; color: #666; margin-bottom: 36px;">
+        Choose the answer that best captures the exchange.
+      </p>
+
+      <!-- Answers -->
+      <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 50px;">
+        
+        <div class="answer" data-answer="A" style="display: flex; align-items: center; gap: 16px; border: 1.5px solid #ddd; border-radius: 8px; padding: 18px 20px;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #555; flex-shrink: 0;">A</div>
+          <div style="font-size: 15px;">Fungi protect trees from all diseases.</div>
+        </div>
+
+        <div class="answer" data-answer="B" style="display: flex; align-items: center; gap: 16px; border: 1.5px solid #ddd; border-radius: 8px; padding: 18px 20px;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #555; flex-shrink: 0;">B</div>
+          <div style="font-size: 15px;">Trees provide sugars while fungi gather water and minerals.</div>
+        </div>
+
+        <div class="answer" data-answer="C" style="display: flex; align-items: center; gap: 16px; border: 1.5px solid #ddd; border-radius: 8px; padding: 18px 20px;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #555; flex-shrink: 0;">C</div>
+          <div style="font-size: 15px;">Fungi teach young trees how to photosynthesize.</div>
+        </div>
+
+      </div>
+
+      <!-- Continue button -->
+      <div style="display: flex; justify-content: flex-end;">
+        <a href="#" class="btn-continue" style="background: #e5e5e5; color: #333; text-decoration: none; padding: 12px 24px; border-radius: 50px; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
+          Continue to knowledge map →
+        </a>
+      </div>
+
+    </main>
+
+    <!-- RIGHT EMPTY SPACE -->
+    <div class="sidebar" style="background: #f5f5f5; border-left: 1px solid #eee;"></div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="text-align: center; padding: 30px 0 40px; border-top: 1px solid #eee;">
+    <div style="font-size: 20px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+       <img src="mudro.svg" alt="mudro logo" width="40" height="40">
+      mudro.
+    </div>
+  </footer>
+
+  <script>
+    const answers = document.querySelectorAll('.answer');
+
+    answers.forEach(answer => {
+      answer.addEventListener('click', () => {
+        // Remove selected from all
+        answers.forEach(a => {
+          a.classList.remove('selected');
+          a.style.borderColor = '#ddd';
+          a.style.background = '#fff';
+          a.querySelector('div').style.borderColor = '#ccc';
+          a.querySelector('div').style.background = 'transparent';
+          a.querySelector('div').style.color = '#555';
+        });
+
+        // Select clicked
+        answer.classList.add('selected');
+        answer.style.borderColor = '#111';
+        answer.style.background = '#fafafa';
+        const circle = answer.querySelector('div');
+        circle.style.borderColor = '#111';
+        circle.style.background = '#111';
+        circle.style.color = '#fff';
+      });
+    });
+  </script>
+
+</body>
+</html>
